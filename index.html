@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Interactive demo of a practice management system built for an accounting firm: plan the week, log time, approve entries, track budgets, triage tax letters. All data fictional.">
+<meta name="description" content="Interactive demo of a practice management system built for an accounting firm: plan the week, log time, approve entries, track budgets, triage tax letters, log vehicle trips. All data fictional.">
 <meta property="og:title" content="Practice Management System Demo">
-<meta property="og:description" content="Interactive demo of a practice management system built for an accounting firm: plan the week, log time, approve entries, track budgets, triage tax letters. All data fictional.">
+<meta property="og:description" content="Interactive demo of a practice management system built for an accounting firm: plan the week, log time, approve entries, track budgets, triage tax letters, log vehicle trips. All data fictional.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thrilla99.github.io/practice-management-system-demo/">
 <meta property="og:image" content="https://thrilla99.github.io/practice-management-system-demo/og-image.png">
@@ -96,10 +96,10 @@
   .brand-name{font-family:var(--brandfont);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink1)}
   body[data-theme='glass'] .brand-name{text-shadow:0 0 12px rgba(0,212,255,.25)}
   .brand-sub{font-size:9.5px;letter-spacing:.05em;color:var(--ink3);text-transform:uppercase;margin-top:2px}
-  .topnav{display:flex;gap:12px;font-size:13px;color:var(--ink2)}
+  .topnav{display:flex;gap:10px;font-size:12.5px;color:var(--ink2)}
   .topnav a{color:inherit;text-decoration:none;padding:4px 2px;border-bottom:2px solid transparent}
   .topnav a:hover{color:var(--ink1);border-bottom-color:var(--accent)}
-  @media(max-width:1020px){.topnav{display:none}}
+  @media(max-width:1180px){.topnav{display:none}}
   .nav-right{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 
   .seg{display:flex;background:rgba(0,0,0,.05);border:1px solid var(--outline);border-radius:10px;padding:3px;gap:2px}
@@ -212,7 +212,6 @@
   body[data-theme='glass'] .veil .box{background:rgba(10,22,40,.88);
     backdrop-filter:blur(80px) saturate(200%);-webkit-backdrop-filter:blur(80px) saturate(200%);
     border-color:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 24px 60px rgba(0,0,0,.5)}
-  .veil .lock{font-size:19px}
   .veil p{font-size:13.5px;color:var(--ink2);margin:8px 0 14px}
   .veil .gbtn-wrap{width:auto}
   .veil .gbtn{width:auto;padding:9px 16px;font-size:13.5px}
@@ -267,6 +266,22 @@
   body[data-theme='glass'] .field select{background-color:rgba(10,22,40,.5)}
   .field select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(0,212,255,.15)}
   body[data-theme='light'] .field select:focus{box-shadow:0 0 0 3px rgba(46,117,182,.15)}
+  .field input{border:1px solid var(--outline);border-radius:10px;padding:9px 11px;font:inherit;font-size:13.5px;
+    background:var(--card);color:var(--ink1);font-family:var(--mono);width:100%}
+  body[data-theme='glass'] .field input{background-color:rgba(10,22,40,.5)}
+  .field input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(0,212,255,.15)}
+  .field .ro{font-family:var(--mono);font-size:13.5px;padding:9px 0;color:var(--ink2)}
+  .rings{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .ringbtn{border:1px solid var(--outline);border-radius:12px;background:transparent;padding:12px 6px 10px;
+    display:flex;flex-direction:column;align-items:center;gap:2px}
+  .ringbtn[aria-pressed='true']{border-color:var(--accent);background:rgba(46,117,182,.10)}
+  .ringbtn svg circle{transition:stroke-dashoffset .6s}
+  .ringbtn .rv{font-family:var(--mono);font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
+  .ringbtn .rl{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+  .gaps{margin:12px 0 4px}
+  .claimline{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--ink2);
+    margin-top:12px;padding-top:10px;border-top:1px dashed var(--outline)}
+  .claimline b{font-family:var(--mono);color:var(--ink1)}
   .hourrow{display:flex;align-items:center;gap:8px}
   .hourrow .hval{font-family:var(--mono);font-size:19px;min-width:64px;text-align:center;border:1px solid var(--outline);
     border-radius:10px;padding:6px 4px;font-variant-numeric:tabular-nums;background:var(--card)}
@@ -425,7 +440,7 @@
       <span class="brand-text"><span class="brand-name">Meridian &amp; Vos</span><span class="brand-sub">Practice management · demo</span></span></span>
     <nav class="topnav" aria-label="Tour stops">
       <a href="#stop1">Plan</a><a href="#stop2">Log</a><a href="#stop3">Approve</a>
-      <a href="#stop4">Dashboard</a><a href="#stop5">Budgets</a><a href="#stop-sars">Letters</a><a href="#stop6">Audit</a><a href="#stop7">Arcade</a>
+      <a href="#stop4">Dashboard</a><a href="#stop-rings">Capacity</a><a href="#stop5">Budgets</a><a href="#stop-sars">Letters</a><a href="#stop-vehicle">Trips</a><a href="#stop6">Audit</a><a href="#stop7">Arcade</a>
     </nav>
     <div class="nav-right">
       <div class="seg" role="group" aria-label="Theme" id="themeseg">
@@ -448,17 +463,17 @@
       <p class="kicker">Portfolio demo · Practice-management system</p>
       <h1>Where the firm's hours actually go</h1>
       <p class="sub">A working replica of the practice-management system I built for a ~20-person accounting
-        firm. It plans, logs, approves and analyses the hours behind roughly 890 client engagements, and
-        these days it triages the tax authority's letters as well. Everything on this page works, but none
-        of it is real.</p>
+        firm. It plans, logs, approves and analyses the hours behind about 1,100 budgeted clients. It also
+        triages the tax authority's letters and keeps the firm's vehicle logbook. Everything on this page
+        works, but none of it is real.</p>
       <p class="fiction"><b>All fictional.</b>&nbsp;"Meridian &amp; Vos", its staff, clients and every number here are
         made up for this demo. The production system and its data are private.</p>
-      <p class="themehint">You're looking at the app's <b>dark theme</b>. There are three;
-        try <b>Glass</b> up top if you want the starfield.</p>
+      <p class="themehint">You're looking at the app's <b>dark theme</b>. The app has four and this page
+        carries three. Try <b>Glass</b> up top if you want the starfield.</p>
       <div class="hero-stats" aria-label="Scale of the real system">
-        <div class="hstat"><div class="n">≈890</div><div class="l">client engagements</div></div>
-        <div class="hstat"><div class="n">5</div><div class="l">roles · 3 themes</div></div>
-        <div class="hstat"><div class="n">111</div><div class="l">audited event types</div></div>
+        <div class="hstat"><div class="n">≈1,100</div><div class="l">budgeted clients</div></div>
+        <div class="hstat"><div class="n">7</div><div class="l">roles · 4 themes</div></div>
+        <div class="hstat"><div class="n">135</div><div class="l">audited event types</div></div>
         <div class="hstat"><div class="n">EN·AF</div><div class="l">fully bilingual</div></div>
       </div>
     </div>
@@ -489,12 +504,12 @@
 <section class="stop" id="stop1">
   <div class="wrap stopgrid">
     <div class="explain">
-      <p class="snum">Stop 1 / 8 · Calendar</p>
+      <p class="snum">Stop 1 / 10 · Calendar</p>
       <h2>You plan the week before you work it</h2>
       <p class="body">Client work gets assigned onto a week that knows its own capacity. The firm's real rules
-        are in here: <b>8.5 hours</b> Monday to Thursday, <b>5.5 hours</b> on a Friday, public holidays
-        excluded. "Full" means full, and you see over-assignment before it happens, not after. Chips carry
-        each staff member's colour, same as the production calendar.</p>
+        are in here: <b>8.5 hours</b> Monday to Thursday, <b>5.5 hours</b> on a Friday, with public holidays
+        and firm closure days taken out. A day that is already full shows it before anyone books more onto it.
+        Chips carry each staff member's colour, as they do on the production calendar.</p>
       <p class="lens"><span class="ll">Through this chair</span><span data-lens="1"></span></p>
       <span class="try"><span class="dot"></span>Pick a day, then assign backlog work onto it</span>
     </div>
@@ -509,7 +524,7 @@
             <div id="backlog"></div>
           </div>
         </div>
-        <div class="caption">Capacity bars fill as work lands; amber means the day is over-assigned. In production, assignment is a lead action with drag-and-drop, swap workflows, and a bulk-month fan-out that spreads a client's hours across the month's working days without ever padding slivers.</div>
+        <div class="caption">Capacity bars fill as work lands, and amber means the day is over-assigned. In production a lead assigns by drag and drop, can swap work between days, repeats a job daily, weekly or monthly, and can spread a client's monthly hours over chosen weekdays. Leads also book leave and sick days here, and the staff member logs against the booking.</div>
       </div>
     </div>
   </div>
@@ -519,7 +534,7 @@
 <section class="stop" id="stop2">
   <div class="wrap stopgrid">
     <div class="explain">
-      <p class="snum">Stop 2 / 8 · Timesheet</p>
+      <p class="snum">Stop 2 / 10 · Timesheet</p>
       <h2>Hours go in as quarters, against real work</h2>
       <p class="body">Staff log decimal time against a client and a work type: VAT201, annual financials,
         payroll runs. Every entry carries a <b>billable flag</b>, and that flag is a human decision, not an
@@ -574,11 +589,11 @@
 <section class="stop" id="stop3">
   <div class="wrap stopgrid">
     <div class="explain">
-      <p class="snum">Stop 3 / 8 · Approvals</p>
+      <p class="snum">Stop 3 / 10 · Approvals</p>
       <h2>Nothing counts until a lead has looked at it</h2>
       <p class="body">Every entry passes through a team lead. <b>Approve</b> confirms it into the firm's
         numbers; <b>query</b> bounces it back with the reason attached. This loop is what makes the dashboards
-        worth trusting, and every decision in it goes on the record (see Stop 7).</p>
+        worth trusting, and every decision in it goes on the record (see Stop 9).</p>
       <p class="lens"><span class="ll">Through this chair</span><span data-lens="3"></span></p>
       <span class="try"><span class="dot"></span>Approve one entry, query another, then switch back to Thandi and look at Stop 2</span>
     </div>
@@ -587,10 +602,10 @@
         <div class="chrome"><span class="mini-crest">MV</span><span class="crumb">Approvals · Group A queue</span>
           <span class="me"><span class="mini" data-me-init>TM</span><span data-me-name>Thandi M.</span></span></div>
         <div class="app-body"><div id="queue"></div></div>
-        <div class="caption">Approving flips status and updates the firm KPIs at Stop 4 in real time. A query requires a reason; "because" is not a category.</div>
+        <div class="caption">Approving flips status and updates the firm KPIs at Stop 4 in real time. A query needs a reason, picked from a short list.</div>
         <div class="veil" id="veil-queue" hidden>
-          <div class="box"><div class="lock">🔒</div>
-            <p>The approval queue belongs to the team lead's chair. Thandi can't approve her own hours, which is the whole point.</p>
+          <div class="box">
+            <p>The approval queue belongs to the team lead's chair. Thandi can't approve her own hours.</p>
             <span class="gbtn-wrap"><button class="gbtn" data-role="lead">Switch to Pieter (team lead)</button><span class="gbtn-glow"></span></span></div>
         </div>
       </div>
@@ -602,14 +617,14 @@
 <section class="stop" id="stop4">
   <div class="wrap stopgrid">
     <div class="explain">
-      <p class="snum">Stop 4 / 8 · Firm dashboard</p>
+      <p class="snum">Stop 4 / 10 · Firm dashboard</p>
       <h2>Five numbers run the Monday meeting</h2>
       <p class="body">These cards, plus a live gauge for the one the boss quotes most. Each metric has
         <b>exactly one definition</b>, spelled out on the card itself, because the first time two screens
         disagree, people stop trusting all of them. The pace strip keeps early-month numbers honest:
         day 7 of 23 should not look like failure.</p>
       <p class="lens"><span class="ll">Through this chair</span><span data-lens="4"></span></p>
-      <span class="try"><span class="dot"></span>Hover the ⓘ on any card, and note "Pending approvals" reacting to what you did at Stop 3</span>
+      <span class="try"><span class="dot"></span>Hover the i on any card, and note "Pending approvals" reacting to what you did at Stop 3</span>
     </div>
     <div>
       <div class="app-frame panel">
@@ -645,7 +660,7 @@
         </div>
         <div class="caption">In production these sit above per-group and per-staff drill-downs, a leaderboard, and an Excel export with eight analysis sheets.</div>
         <div class="veil" id="veil-dash" hidden>
-          <div class="box"><div class="lock">🔒</div>
+          <div class="box">
             <p>Numbers this wide are for the corner office. Firm-level KPIs and budget variance are role-gated to the head.</p>
             <span class="gbtn-wrap"><button class="gbtn" data-role="head">Switch to Priya (head)</button><span class="gbtn-glow"></span></span></div>
         </div>
@@ -654,11 +669,50 @@
   </div>
 </section>
 
-<!-- STOP 5 - BUDGETS -->
+<!-- STOP 5 - CAPACITY RINGS -->
+<section class="stop" id="stop-rings">
+  <div class="wrap stopgrid">
+    <div class="explain">
+      <p class="snum">Stop 5 / 10 · Capacity rings</p>
+      <h2>From hours available to hours logged</h2>
+      <p class="body">The head's dashboard follows a month's hours through three rings. <b>Capacity</b> is
+        every working hour the group has. <b>Assigned</b> is how much of it the calendar has booked.
+        <b>Logged</b> is what people have actually put on their timesheets so far.</p>
+      <p class="body">The gaps between the rings get names. <b>Not booked</b> is capacity nobody has planned
+        for, and <b>unlogged</b> is planned work with no time against it yet. Click any ring or gap and the
+        list underneath breaks it down by person. The list and the ring come from the same figures, so they
+        always agree.</p>
+      <p class="lens"><span class="ll">Through this chair</span><span data-lens="rings"></span></p>
+      <span class="try"><span class="dot"></span>Click the rings, then assign work at Stop 1 or log time at Stop 2 and come back</span>
+    </div>
+    <div>
+      <div class="app-frame panel">
+        <div class="chrome"><span class="mini-crest">MV</span><span class="crumb">Head dashboard · July 2026 · Group A</span>
+          <span class="me"><span class="mini" data-me-init>TM</span><span data-me-name>Thandi M.</span></span></div>
+        <div class="app-body">
+          <div class="rings" id="rings" role="group" aria-label="Capacity, assigned and logged"></div>
+          <div class="filters gaps" id="gaps" role="group" aria-label="Gaps"></div>
+          <div class="entries">
+            <div class="bt" id="ring-title"></div>
+            <div id="ringlist"></div>
+          </div>
+        </div>
+        <div class="caption">Capacity follows the same 8.5 and 5.5 hour days as the calendar. In production the rings sweep in as the data loads, and every list opens from the ring it explains.</div>
+        <div class="veil" id="veil-rings" hidden>
+          <div class="box">
+            <p>The capacity rings sit on the head's dashboard.</p>
+            <span class="gbtn-wrap"><button class="gbtn" data-role="head">Switch to Priya (head)</button><span class="gbtn-glow"></span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STOP 6 - BUDGETS -->
 <section class="stop" id="stop5">
   <div class="wrap stopgrid">
     <div class="explain">
-      <p class="snum">Stop 5 / 8 · Budget analysis</p>
+      <p class="snum">Stop 6 / 10 · Budget analysis</p>
       <h2>Budget vs actual, per client, and the flags that make money</h2>
       <p class="body">Every client carries an hours budget imported from the firm's fee schedule (via an
         AI-assisted import wizard, human-confirmed). The variance engine compares pace-adjusted actuals
@@ -683,7 +737,7 @@
         </div>
         <div class="caption">Status legend: On pace &lt;100% · Watch 100 to 110% · Over &gt;110% of pace-adjusted budget. The system tracks hours, not rand; pricing stays in the fee schedule, by design.</div>
         <div class="veil" id="veil-league" hidden>
-          <div class="box"><div class="lock">🔒</div>
+          <div class="box">
             <p>Budget variance across clients is a head-level view.</p>
             <span class="gbtn-wrap"><button class="gbtn" data-role="head">Switch to Priya (head)</button><span class="gbtn-glow"></span></span></div>
         </div>
@@ -692,11 +746,11 @@
   </div>
 </section>
 
-<!-- STOP 6 - SARS LETTERS -->
+<!-- STOP 7 - SARS LETTERS -->
 <section class="stop" id="stop-sars">
   <div class="wrap stopgrid">
     <div class="explain">
-      <p class="snum">Stop 6 / 8 · SARS letters</p>
+      <p class="snum">Stop 7 / 10 · SARS letters</p>
       <h2>Every SARS letter gets an owner</h2>
       <p class="body">Letters from SARS, the tax authority, used to land in one inbox and quietly get old.
         Now a letter is uploaded or pasted straight from the scanner, matched to its client, and
@@ -718,24 +772,73 @@
           <div class="bt" id="sars-strip"></div>
           <div id="sarslist"></div>
         </div>
-        <div class="caption">In production: drop or paste the letter, the reference number finds the client, and every routing, busy flag and completion lands in the audit log at Stop 7. Six lifecycle states, with the busy flag riding on top.</div>
+        <div class="caption">In production: drop or paste the letter, the reference number finds the client, and every routing, busy flag and completion lands in the audit log at Stop 9. Six lifecycle states, with the busy flag riding on top.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- STOP 7 - AUDIT -->
+<!-- STOP 8 - VEHICLE LOG -->
+<section class="stop" id="stop-vehicle">
+  <div class="wrap stopgrid">
+    <div class="explain">
+      <p class="snum">Stop 8 / 10 · Vehicle log</p>
+      <h2>Every kilometre on the record</h2>
+      <p class="body">The firm has an electric car for client visits, and staff also drive their own cars.
+        Both go into one logbook: odometer readings, who drove, and which client the trip was for, or the
+        reason when there wasn't one. A new trip starts from the highest reading on record, so nobody
+        has to look up where the last driver stopped.</p>
+      <p class="body">Trips in a staff member's own car add up to a <b>monthly claim sheet</b> at a rate per
+        kilometre. One person in the firm can change that rate, and each month keeps the rate it had.
+        After a client trip the app asks whether to <b>log the driving time</b> as well, and if you say yes
+        it goes in as billable time on that client.</p>
+      <p class="lens"><span class="ll">Through this chair</span><span data-lens="vehicle"></span></p>
+      <span class="try"><span class="dot"></span>Log a trip in your own car, then log the driving time and find it at Stop 2</span>
+    </div>
+    <div>
+      <div class="app-frame panel">
+        <div class="chrome"><span class="mini-crest">MV</span><span class="crumb">Vehicle log · July 2026</span>
+          <span class="me"><span class="mini" data-me-init>TM</span><span data-me-name>Thandi M.</span></span></div>
+        <div class="app-body">
+          <form class="tform" id="vform">
+            <div class="field"><label for="v-car">Vehicle</label>
+              <select id="v-car"><option value="ev">Firm EV</option><option value="own" selected>Own car</option></select></div>
+            <div class="field"><label for="v-client">Client or reason</label>
+              <select id="v-client">
+                <option>Karoo Freight (Pty) Ltd</option><option>Cape Wheat Co-op</option>
+                <option>Delta Fabrication (Pty) Ltd</option><option>Silverleaf Estates</option>
+                <option value="">Bank run (no client)</option>
+              </select></div>
+            <div class="field"><label>Odometer start</label><span class="ro" id="v-start"></span></div>
+            <div class="field"><label for="v-end">Odometer end</label>
+              <input id="v-end" type="number" step="0.1" inputmode="decimal"></div>
+            <div class="logwrap gbtn-wrap"><button type="submit" class="gbtn" id="vbtn">Log trip</button><span class="gbtn-glow"></span></div>
+          </form>
+          <div id="v-prompt"></div>
+          <div class="entries">
+            <div class="bt">Trips this month</div>
+            <div id="triplist"></div>
+            <div class="claimline" id="claimline"></div>
+          </div>
+        </div>
+        <div class="caption">The rate in this demo is made up. In production the claim sheet downloads as a workbook that opens on a per-person summary, with each trip's amount worked out in the sheet itself.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STOP 9 - AUDIT -->
 <section class="stop" id="stop6">
   <div class="wrap stopgrid">
     <div class="explain">
-      <p class="snum">Stop 7 / 8 · Audit log</p>
+      <p class="snum">Stop 9 / 10 · Audit log</p>
       <h2>Nothing happens off the record</h2>
-      <p class="body"><b>111 event types</b> flow into an append-only audit log: every entry, approval,
-        query, edit, deletion, merge, letter and role action, all reconstructable after the fact. For an
+      <p class="body"><b>135 event types</b> flow into an append-only audit log: every entry, approval,
+        query, edit, deletion, merge, letter, trip and role action, so any of it can be reconstructed later. For an
         accounting firm, being able to <em>prove</em> control over its time records counts for nearly as much
         as the records themselves.</p>
       <p class="body"><b>This one is live.</b> The log below has been recording you since the page loaded:
-        every theme change, role switch, assignment, entry, letter and approval you performed on this tour.</p>
+        every theme change, role switch, assignment, entry, letter, trip and approval you made on this tour.</p>
       <p class="lens"><span class="ll">Through this chair</span><span data-lens="6"></span></p>
       <span class="try"><span class="dot"></span>Filter by category and find your own footsteps</span>
     </div>
@@ -751,6 +854,7 @@
             <button data-f="time" aria-pressed="false">Time</button>
             <button data-f="approval" aria-pressed="false">Approvals</button>
             <button data-f="sars" aria-pressed="false">Letters</button>
+            <button data-f="vehicle" aria-pressed="false">Trips</button>
             <button data-f="arcade" aria-pressed="false">Arcade</button>
           </div>
           <div class="audit" id="audit" aria-live="polite"></div>
@@ -761,11 +865,11 @@
   </div>
 </section>
 
-<!-- STOP 8 - ARCADE -->
+<!-- STOP 10 - ARCADE -->
 <section class="stop" id="stop7">
   <div class="wrap stopgrid">
     <div class="explain">
-      <p class="snum">Stop 8 / 8 · Offline arcade</p>
+      <p class="snum">Stop 10 / 10 · Offline arcade</p>
       <h2>The bit nobody expected</h2>
       <p class="body">The app ships as an offline-capable PWA, so when the connection drops, staff get
         something better than an error page: an arcade, with a firm-wide leaderboard stored right beside
@@ -783,7 +887,7 @@
             <div>
               <div class="snakebox">
                 <canvas id="snake" width="320" height="224" aria-label="Snake game"></canvas>
-                <div class="snakehud"><span>score <b id="s-score">0</b></span><span>best <b id="s-best">—</b></span></div>
+                <div class="snakehud"><span>score <b id="s-score">0</b></span><span>best <b id="s-best">-</b></span></div>
               </div>
               <div class="startwrap gbtn-wrap"><button class="gbtn" id="s-start">Start game</button><span class="gbtn-glow"></span></div>
               <div class="dpad" id="dpad" aria-label="Direction controls">
@@ -811,9 +915,9 @@
       application, built and operated solo, live in daily use at an accounting practice since April 2026.</p>
     <div class="techgrid">
       <div class="tcard panel"><div class="tt">Next.js 14 + TypeScript</div><div class="td">App Router, server components, one codebase for every role's surface.</div></div>
-      <div class="tcard panel"><div class="tt">Supabase Postgres</div><div class="td">Row-level security enforcing the role model at the database, not just the UI. 104 hand-numbered migrations and counting.</div></div>
-      <div class="tcard panel"><div class="tt">Three themes</div><div class="td">Light, dark and glass: starfield, layered glass panels, one token system.</div></div>
-      <div class="tcard panel"><div class="tt">Append-only auditing</div><div class="td">111 event types; every mutation recorded with before/after values.</div></div>
+      <div class="tcard panel"><div class="tt">Supabase Postgres</div><div class="td">Row-level security enforces the role model in the database as well as the UI. Over 150 hand-numbered migrations.</div></div>
+      <div class="tcard panel"><div class="tt">Four themes</div><div class="td">Light, dark, dim and glass, all from one token system. Glass adds the starfield and layered panels.</div></div>
+      <div class="tcard panel"><div class="tt">Append-only auditing</div><div class="td">135 event types, and every change recorded with its before and after values.</div></div>
       <div class="tcard panel"><div class="tt">Bilingual by design</div><div class="td">Full English and Afrikaans interfaces via next-intl.</div></div>
       <div class="tcard panel"><div class="tt">Offline-first PWA</div><div class="td">Service-worker caching, offline arcade, background score sync, and a remote kill switch just in case.</div></div>
       <div class="tcard panel"><div class="tt">Two entities, one codebase</div><div class="td">A satellite practice carved out of every firm-wide surface: same schema, scoped views, one deploy.</div></div>
@@ -821,8 +925,7 @@
     </div>
     <div class="factline">
       <span>live since <b>20 Apr 2026</b></span><span><b>~20</b> daily users</span>
-      <span><b>≈890</b> clients</span><span><b>Vercel</b> · FRA1</span>
-      <span>replacement cost independently estimated at <b>R800k to R1.5M</b></span>
+      <span><b>≈1,100</b> budgeted clients</span><span><b>Vercel</b> · FRA1</span>
     </div>
   </div>
 </section>
@@ -889,10 +992,16 @@
        head:"Priya watches the queue's health. Her own late entries bypass it by flag, because there is nobody above her to ask."},
     4:{staff:"Thandi sees her own stats and the leaderboard, not these firm-wide numbers.",
        lead:"Pieter gets his group's slice of these cards.",
-       head:"This is Priya's Monday view: five definitions she can repeat verbatim, which is the point."},
+       head:"This is Priya's Monday view: five definitions she can repeat word for word."},
     5:{staff:"Not visible to staff; budgets and client variance are management data.",
        lead:"Pieter sees variance for his own group's clients, to catch runaway jobs early.",
        head:"Priya reads this like a bank statement: which engagements are mispriced, which work is unpaid."},
+    rings:{staff:"Thandi doesn't see this board. Her row on it is her own calendar and timesheet added up.",
+       lead:"Pieter doesn't see this board either, but his group's gaps show on it person by person.",
+       head:"This is where Priya starts: who still has room, and whose planned work has no time against it yet."},
+    vehicle:{staff:"Thandi logs her own trips. Her driving time lands on her timesheet like any other entry.",
+       lead:"Pieter drives to clients too, and each of his client trips carries the client's name.",
+       head:"Priya downloads the month's claim sheet with a total for each driver."},
     sars:{staff:"Thandi only sees what's routed to her: a Today list with the clock running on each letter.",
        lead:"Pieter routes the scanner's morning haul and clears flags that have gone stale.",
        head:"Priya's board splits pending into busy and untouched, so she can see who is actually stuck."},
@@ -943,8 +1052,23 @@
     ],
     filter:"all", audit:[],
     scores:[{n:"Thandi M.",s:430},{n:"Sipho D.",s:380},{n:"Anje B.",s:310},{n:"Priya N.",s:220},{n:"Pieter v.R.",s:180}],
-    yourBest:0
+    yourBest:0,
+    people:[
+      {n:"Thandi M.", me:true, cap:57.5, as:49.0, lg:40.5},
+      {n:"Sipho D.", cap:57.5, as:55.5, lg:44.25},
+      {n:"Anje B.", cap:57.5, as:41.0, lg:39.0},
+      {n:"Pieter v.R.", cap:57.5, as:30.0, lg:26.5}
+    ],
+    ring:"lg",
+    odo:{ev:48210.4, own:91655.0},
+    trips:[
+      {who:"Sipho D.", car:"ev", km:38.6, where:"Mzansi Media House"},
+      {who:"Thandi M.", car:"own", km:22.4, where:"Umhlanga Dental Studio"},
+      {who:"Anje B.", car:"own", km:61.0, where:"Cape Wheat Co-op"}
+    ],
+    drivePrompt:null
   };
+  const KM_RATE = 5.00;
 
   const fmtH = n => (Math.round(n*100)/100).toFixed(2).replace(/\.00$/,".0").replace(/(\.\d)0$/,"$1");
   const clockT = () => new Date().toLocaleTimeString("en-GB",{hour12:false});
@@ -1003,8 +1127,9 @@
     $("#veil-queue").hidden  = (r==="lead");
     $("#veil-dash").hidden   = (r==="head");
     $("#veil-league").hidden = (r==="head");
+    $("#veil-rings").hidden  = (r==="head");
     if(!(opts&&opts.silent)) pushAudit("access","ACCESS.ROLE_SWITCH",`Demo visitor now viewing as ${p.full} (${r})`);
-    renderQueue(); renderMyList();
+    renderQueue(); renderMyList(); renderTrips();
   }
   document.addEventListener("click", e=>{
     const b = e.target.closest("[data-role]");
@@ -1052,7 +1177,7 @@
     item.done = true;
     const day = state.days[state.selDay];
     day.chips.push({s:"T", cc:item.cc, c:item.c, w:item.w.length>18?item.w.slice(0,16)+"…":item.w, h:item.h});
-    renderWeek(); renderBacklog();
+    renderWeek(); renderBacklog(); renderRings();
     pushAudit("plan","PLAN.ASSIGN_CREATED",`${personas[state.role].name} assigned ${item.c} · ${fmtH(item.h)}h → ${day.name} ${day.d} July`);
   });
 
@@ -1070,7 +1195,7 @@
       work:$("#f-work").value, hours:state.hours, billable:state.billable, status:"pending"};
     state.entries.push(entry);
     pushAudit("time","TIME.ENTRY_LOGGED",`You logged ${fmtH(entry.hours)}h · ${entry.client} · ${entry.work} (${entry.billable?"billable":"non-billable"})`);
-    renderMyList(); renderQueue(); renderKPIs();
+    renderMyList(); renderQueue(); renderKPIs(); renderRings();
     const btn = $("#logbtn"); btn.textContent = "Logged ✓ · now in Pieter's queue (Stop 3)";
     setTimeout(()=>{ btn.textContent = "Log entry → pending approval"; }, 2400);
   });
@@ -1091,7 +1216,7 @@
     const entry = state.entries.find(x=>x.id===+b.dataset.rs); if(!entry) return;
     entry.status = "pending"; delete entry.reason;
     pushAudit("time","TIME.RESUBMITTED",`${personas.staff.name} resubmitted entry #${entry.id} (${entry.client}, ${fmtH(entry.hours)}h)`);
-    renderMyList(); renderQueue(); renderKPIs();
+    renderMyList(); renderQueue(); renderKPIs(); renderRings();
   });
 
   /* ---------- approval queue ---------- */
@@ -1131,7 +1256,7 @@
         state.kpi.hours += entry.hours;
         if(entry.billable) state.kpi.billableH += entry.hours;
         pushAudit("approval","APPROVAL.APPROVED",`${personas.lead.name} approved entry #${entry.id} (${entry.client}, ${fmtH(entry.hours)}h)`);
-        renderQueue(); renderMyList(); renderKPIs();
+        renderQueue(); renderMyList(); renderKPIs(); renderRings();
       }, 620);
     } else if(qy){
       queryOpen = queryOpen===+qy.dataset.qy ? null : +qy.dataset.qy;
@@ -1142,7 +1267,7 @@
       entry.status = "queried"; entry.reason = sel ? sel.value : "Please review";
       queryOpen = null;
       pushAudit("approval","APPROVAL.QUERIED",`${personas.lead.name} queried entry #${entry.id}: "${entry.reason}"`);
-      renderQueue(); renderMyList(); renderKPIs();
+      renderQueue(); renderMyList(); renderKPIs(); renderRings();
     }
   });
 
@@ -1154,7 +1279,7 @@
     L.forEach(l => { if(l.status==="inbox") n.inbox++; else if(l.status==="done") n.done++; else if(l.busy) n.busy++; else n.unt++; });
     $("#sars-strip").textContent = `Today · ${n.inbox} in the tray · ${n.unt} untouched · ${n.busy} busy · ${n.done} done`;
     $("#sarslist").innerHTML = L.map(l=>{
-      const busyChip = l.busy ? `<span class="flag">⏳ ${l.busy}</span>` : "";
+      const busyChip = l.busy ? `<span class="flag">${l.busy}</span>` : "";
       const pill = l.status==="done" ? `<span class="pill approved">done</span>`
         : l.status==="inbox" ? `<span class="pill pending">in tray</span>`
         : `<span class="pill nb">routed → ${l.to}</span>`;
@@ -1240,7 +1365,7 @@
   function renderLeague(){
     $("#league tbody").innerHTML = league.map(r=>{
       let used, status, cls;
-      if(r.b===0){ used="—"; status="No budget set"; cls="queried"; }
+      if(r.b===0){ used="-"; status="No budget set"; cls="queried"; }
       else{
         const pct = r.l/r.b*100;
         used = pct.toFixed(0)+"%";
@@ -1250,11 +1375,98 @@
       }
       const flag = r.flag==="fee" ? `<span class="flag">⚑ fee-adjustment candidate</span>`
         : r.flag==="nobudget" ? `<span class="flag nb">unbudgeted work</span>` : "";
-      return `<tr><td class="cl">${r.c}${flag}</td><td class="num">${r.b===0?"—":r.b.toFixed(1)}</td>
+      return `<tr><td class="cl">${r.c}${flag}</td><td class="num">${r.b===0?"-":r.b.toFixed(1)}</td>
         <td class="num">${r.l.toFixed(1)}</td><td class="num">${used}</td>
         <td><span class="pill ${cls}">${status}</span></td><td>${spark(r.trend)}</td></tr>`;
     }).join("");
   }
+
+  /* ---------- capacity rings ---------- */
+  const RC = 2*Math.PI*30;
+  function peopleNow(){
+    const extraAs = state.backlog.filter(b=>b.done).reduce((t,b)=>t+b.h,0);
+    const extraLg = state.entries.filter(e=>e.owner==="you" && e.status!=="queried").reduce((t,e)=>t+e.hours,0);
+    return state.people.map(p => p.me ? {...p, as:p.as+extraAs, lg:p.lg+extraLg} : p);
+  }
+  const RINGS = {
+    cap:{label:"Capacity", col:"var(--ink3)", v:p=>p.cap},
+    as:{label:"Assigned", col:"var(--accent)", v:p=>p.as},
+    lg:{label:"Logged", col:"var(--rag-hi)", v:p=>p.lg},
+    nb:{label:"Not booked", v:p=>Math.max(0,p.cap-p.as)},
+    ul:{label:"Unlogged", v:p=>Math.max(0,p.as-p.lg)}
+  };
+  function renderRings(){
+    const ppl = peopleNow();
+    const tot = k => ppl.reduce((t,p)=>t+RINGS[k].v(p),0);
+    const cap = tot("cap");
+    $("#rings").innerHTML = ["cap","as","lg"].map(k=>{
+      const v = tot(k), pct = Math.min(100, v/cap*100);
+      return `<button class="ringbtn" data-ring="${k}" aria-pressed="${state.ring===k}">
+        <svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true">
+          <circle cx="38" cy="38" r="30" fill="none" stroke="var(--ring-track)" stroke-width="7"/>
+          <circle cx="38" cy="38" r="30" fill="none" stroke="${RINGS[k].col}" stroke-width="7" stroke-linecap="round"
+            stroke-dasharray="${RC.toFixed(2)}" stroke-dashoffset="${(RC*(1-pct/100)).toFixed(2)}" transform="rotate(-90 38 38)"/></svg>
+        <span class="rv">${fmtH(v)}h</span><span class="rl">${RINGS[k].label} · ${pct.toFixed(0)}%</span></button>`;
+    }).join("");
+    $("#gaps").innerHTML = ["nb","ul"].map(k=>
+      `<button data-ring="${k}" aria-pressed="${state.ring===k}">${RINGS[k].label}: ${fmtH(tot(k))}h</button>`).join("");
+    const R = RINGS[state.ring];
+    $("#ring-title").textContent = `${R.label} · by person`;
+    $("#ringlist").innerHTML = ppl.slice().sort((a,b)=>R.v(b)-R.v(a)).map(p=>
+      `<div class="erow"><span class="cl">${p.n}</span><span class="wt">logged ${fmtH(p.lg)} of ${fmtH(p.as)}h assigned</span><span class="hh">${fmtH(R.v(p))}h</span></div>`).join("");
+  }
+  document.addEventListener("click", e=>{
+    const b = e.target.closest("[data-ring]"); if(!b) return;
+    state.ring = b.dataset.ring; renderRings();
+  });
+
+  /* ---------- vehicle log ---------- */
+  const rand = n => "R" + n.toLocaleString("en-ZA",{minimumFractionDigits:2, maximumFractionDigits:2});
+  const carName = c => c==="ev" ? "Firm EV" : "Own car";
+  function renderTrips(){
+    const car = $("#v-car").value;
+    $("#v-start").textContent = state.odo[car].toFixed(1);
+    $("#v-end").min = state.odo[car];
+    if(!$("#v-end").value || +$("#v-end").value <= state.odo[car]) $("#v-end").value = (state.odo[car]+24.5).toFixed(1);
+    $("#triplist").innerHTML = state.trips.slice().reverse().map(t=>
+      `<div class="erow"><span class="cl">${t.who}</span><span class="wt">${carName(t.car)} · ${t.where}</span>
+        <span class="hh">${t.km.toFixed(1)} km</span>${t.car==="own"?`<span class="pill nb">${rand(t.km*KM_RATE)}</span>`:""}</div>`).join("");
+    const own = state.trips.filter(t=>t.car==="own");
+    const km = own.reduce((t,x)=>t+x.km,0);
+    $("#claimline").innerHTML = `<span>Claim sheet · ${own.length} own-car trips · ${km.toFixed(1)} km at ${rand(KM_RATE)}/km</span><b>${rand(km*KM_RATE)}</b>`;
+    const pr = state.drivePrompt;
+    $("#v-prompt").innerHTML = pr ? `
+      <div class="qreason amber"><span>Log the driving time too?</span>
+        <select id="v-hours"><option>0.25</option><option selected>0.5</option><option>0.75</option><option>1.0</option></select>
+        <button data-drive="yes">Log it</button><button data-drive="no" style="background:transparent;color:var(--ink2);border:1px solid var(--outline)">No thanks</button></div>` : "";
+  }
+  $("#v-car").addEventListener("change", ()=>{ $("#v-end").value=""; renderTrips(); });
+  $("#vform").addEventListener("submit", e=>{
+    e.preventDefault();
+    const car = $("#v-car").value, end = +$("#v-end").value, start = state.odo[car];
+    if(!(end > start)) { $("#v-end").focus(); return; }
+    const sel = $("#v-client"), client = sel.value, where = client || sel.options[sel.selectedIndex].text.replace(/ \(no client\)$/,"");
+    const km = Math.round((end-start)*10)/10;
+    const who = personas[state.role].name;
+    state.trips.push({who, car, km, where});
+    state.odo[car] = end;
+    state.drivePrompt = client ? {client} : null;
+    $("#v-end").value = "";
+    pushAudit("vehicle","VEHICLE.TRIP_LOGGED",`${who} logged ${km.toFixed(1)} km · ${carName(car)} · ${where}`);
+    renderTrips();
+  });
+  $("#v-prompt").addEventListener("click", e=>{
+    const b = e.target.closest("button[data-drive]"); if(!b) return;
+    if(b.dataset.drive==="yes"){
+      const h = +$("#v-hours").value;
+      const entry = {id:state.nextId++, owner:"you", who:"You", client:state.drivePrompt.client,
+        work:"Driving to client", hours:h, billable:true, status:"pending"};
+      state.entries.push(entry);
+      pushAudit("time","TIME.ENTRY_LOGGED",`You logged ${fmtH(h)}h · ${entry.client} · driving time (billable)`);
+      renderMyList(); renderQueue(); renderKPIs(); renderRings();
+    }
+    state.drivePrompt = null; renderTrips();
+  });
 
   /* ---------- leaderboard ---------- */
   function renderScores(){
@@ -1343,7 +1555,7 @@
 
   /* ---------- boot ---------- */
   document.body.dataset.theme = "dark";
-  renderWeek(); renderBacklog(); renderMyList(); renderQueue(); renderKPIs(); renderLeague(); renderScores(); renderLetters();
+  renderWeek(); renderBacklog(); renderMyList(); renderQueue(); renderKPIs(); renderRings(); renderLeague(); renderScores(); renderLetters(); renderRings(); renderTrips();
   setRole("staff", {silent:true, force:true});
 })();
 </script>
