@@ -415,10 +415,10 @@
   .buildsec{margin-top:70px;padding:50px 0 46px;border-top:1px solid var(--outline)}
   .buildsec h2{font-size:28px;font-weight:650;letter-spacing:-.02em;margin:0 0 8px}
   .buildsec .lede{color:var(--ink2);max-width:62ch;margin:0 0 24px;font-size:15px}
-  .techgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-  .tcard{padding:14px 16px}
-  .tcard .tt{font-weight:650;font-size:14px;color:var(--ink1)}
-  .tcard .td{font-size:12.5px;color:var(--ink2);margin-top:4px;line-height:1.5}
+  .buildtext{max-width:68ch}
+  .buildtext h3{font-size:17px;font-weight:650;color:var(--ink1);margin:26px 0 6px}
+  .buildtext h3:first-child{margin-top:0}
+  .buildtext p{color:var(--ink2);font-size:15.5px;margin:0}
   .factline{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:24px;font-family:var(--mono);font-size:12px;color:var(--ink3)}
   .factline b{color:var(--ink1);font-weight:600}
   footer{padding:26px 0 60px;color:var(--ink3);font-size:12.5px}
@@ -917,15 +917,25 @@
     <h2>How the real one is built</h2>
     <p class="lede">This page is a self-contained replica. The production system behind it is a full-stack
       application, built and operated solo, live in daily use at an accounting practice since April 2026.</p>
-    <div class="techgrid">
-      <div class="tcard panel"><div class="tt">Next.js 14 + TypeScript</div><div class="td">App Router, server components, one codebase for every role's surface.</div></div>
-      <div class="tcard panel"><div class="tt">Supabase Postgres</div><div class="td">Row-level security enforces the role model in the database as well as the UI. Over 150 hand-numbered migrations.</div></div>
-      <div class="tcard panel"><div class="tt">Four themes</div><div class="td">Light, dark, dim and glass, all from one token system. Glass adds the starfield and layered panels.</div></div>
-      <div class="tcard panel"><div class="tt">Append-only auditing</div><div class="td">135 event types, and every change recorded with its before and after values.</div></div>
-      <div class="tcard panel"><div class="tt">Bilingual by design</div><div class="td">Full English and Afrikaans interfaces via next-intl.</div></div>
-      <div class="tcard panel"><div class="tt">Offline-first PWA</div><div class="td">Service-worker caching, offline arcade, background score sync, and a remote kill switch just in case.</div></div>
-      <div class="tcard panel"><div class="tt">Two entities, one codebase</div><div class="td">A satellite practice carved out of every firm-wide surface: same schema, scoped views, one deploy.</div></div>
-      <div class="tcard panel"><div class="tt">Hardened in production</div><div class="td">Sliding-window rate limiting, Sentry-monitored crons, CI type gates, catalog-driven merge and delete guards.</div></div>
+    <div class="buildtext">
+      <h3>Stack</h3>
+      <p>The app is Next.js 14 with the App Router and TypeScript, using server components, and one codebase
+        serves every role. The data sits in Supabase Postgres, where row-level security enforces the role
+        model in the database as well as in the interface. The schema has grown through more than 150
+        hand-numbered migrations.</p>
+      <h3>Record keeping</h3>
+      <p>Every change goes into an append-only audit log with its before and after values. The log knows
+        135 event types. The firm also runs a satellite practice from the same codebase: it has its own
+        scoped views on every firm-wide screen, shares the schema and ships in the same deploy.</p>
+      <h3>For the people using it</h3>
+      <p>Staff can pick from four themes (light, dark, dim and glass), all built on one set of design tokens.
+        Glass adds the starfield and the layered panels. Every screen is in English and Afrikaans through
+        next-intl. The app installs as an offline-capable PWA, with service-worker caching, the offline
+        arcade and its score sync, and a remote kill switch in case a release ever has to be pulled.</p>
+      <h3>Running it</h3>
+      <p>Production has sliding-window rate limiting, scheduled jobs monitored in Sentry, and type checks
+        that gate every merge in CI. Merging or deleting a client is checked against a catalog of every
+        table that points at it, so nothing is left orphaned.</p>
     </div>
     <div class="factline">
       <span>live since <b>20 Apr 2026</b></span><span><b>~20</b> daily users</span>
