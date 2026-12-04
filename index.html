@@ -258,6 +258,7 @@
   .tform{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media(max-width:560px){.tform{grid-template-columns:1fr}}
   .field{display:flex;flex-direction:column;gap:5px}
+  .field[hidden]{display:none}
   .field label{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:600}
   .field select{border:1px solid var(--outline);border-radius:10px;padding:9px 36px 9px 11px;font:inherit;font-size:13.5px;
     background:var(--card);color:var(--ink1);appearance:none;
@@ -675,8 +676,8 @@
     <div class="explain">
       <p class="snum">Stop 5 / 10 · Capacity rings</p>
       <h2>From hours available to hours logged</h2>
-      <p class="body">The head's dashboard follows a month's hours through three rings. <b>Capacity</b> is
-        every working hour the group has. <b>Assigned</b> is how much of it the calendar has booked.
+      <p class="body">The head's dashboard follows the month's hours so far through three rings.
+        <b>Capacity</b> is every working hour the group has had. <b>Assigned</b> is how much of it the calendar has booked.
         <b>Logged</b> is what people have actually put on their timesheets so far.</p>
       <p class="body">The gaps between the rings get names. <b>Not booked</b> is capacity nobody has planned
         for, and <b>unlogged</b> is planned work with no time against it yet. Click any ring or gap and the
@@ -687,7 +688,7 @@
     </div>
     <div>
       <div class="app-frame panel">
-        <div class="chrome"><span class="mini-crest">MV</span><span class="crumb">Head dashboard · July 2026 · Group A</span>
+        <div class="chrome"><span class="mini-crest">MV</span><span class="crumb">Head dashboard · July 2026 to date · Group A</span>
           <span class="me"><span class="mini" data-me-init>TM</span><span data-me-name>Thandi M.</span></span></div>
         <div class="app-body">
           <div class="rings" id="rings" role="group" aria-label="Capacity, assigned and logged"></div>
@@ -785,9 +786,10 @@
       <p class="snum">Stop 8 / 10 · Vehicle log</p>
       <h2>Every kilometre on the record</h2>
       <p class="body">The firm has an electric car for client visits, and staff also drive their own cars.
-        Both go into one logbook: odometer readings, who drove, and which client the trip was for, or the
-        reason when there wasn't one. A new trip starts from the highest reading on record, so nobody
-        has to look up where the last driver stopped.</p>
+        Both go into one logbook with who drove and which client the trip was for, or the reason when
+        there wasn't one. A firm-car trip records odometer readings and starts from the highest reading on
+        record, so nobody has to look up where the last driver stopped. An own-car trip records only the
+        kilometres, suggested from the last trip to the same client.</p>
       <p class="body">Trips in a staff member's own car add up to a <b>monthly claim sheet</b> at a rate per
         kilometre. One person in the firm can change that rate, and each month keeps the rate it had.
         After a client trip the app asks whether to <b>log the driving time</b> as well, and if you say yes
@@ -809,9 +811,11 @@
                 <option>Delta Fabrication (Pty) Ltd</option><option>Silverleaf Estates</option>
                 <option value="">Bank run (no client)</option>
               </select></div>
-            <div class="field"><label>Odometer start</label><span class="ro" id="v-start"></span></div>
-            <div class="field"><label for="v-end">Odometer end</label>
+            <div class="field ev-only"><label>Odometer start</label><span class="ro" id="v-start"></span></div>
+            <div class="field ev-only"><label for="v-end">Odometer end</label>
               <input id="v-end" type="number" step="0.1" inputmode="decimal"></div>
+            <div class="field own-only"><label for="v-km">Kilometres</label>
+              <input id="v-km" type="number" step="0.1" min="0.1" inputmode="decimal"></div>
             <div class="logwrap gbtn-wrap"><button type="submit" class="gbtn" id="vbtn">Log trip</button><span class="gbtn-glow"></span></div>
           </form>
           <div id="v-prompt"></div>
@@ -1060,7 +1064,8 @@
       {n:"Pieter v.R.", cap:57.5, as:30.0, lg:26.5}
     ],
     ring:"lg",
-    odo:{ev:48210.4, own:91655.0},
+    odo:48210.4,
+    lastKm:{"Karoo Freight (Pty) Ltd":45.5, "Cape Wheat Co-op":61.0, "Delta Fabrication (Pty) Ltd":18.2, "Silverleaf Estates":12.8},
     trips:[
       {who:"Sipho D.", car:"ev", km:38.6, where:"Mzansi Media House"},
       {who:"Thandi M.", car:"own", km:22.4, where:"Umhlanga Dental Studio"},
@@ -1424,34 +1429,39 @@
   const rand = n => "R" + n.toLocaleString("en-ZA",{minimumFractionDigits:2, maximumFractionDigits:2});
   const carName = c => c==="ev" ? "Firm EV" : "Own car";
   function renderTrips(){
-    const car = $("#v-car").value;
-    $("#v-start").textContent = state.odo[car].toFixed(1);
-    $("#v-end").min = state.odo[car];
-    if(!$("#v-end").value || +$("#v-end").value <= state.odo[car]) $("#v-end").value = (state.odo[car]+24.5).toFixed(1);
+    const car = $("#v-car").value, own = car==="own";
+    $$("#vform .ev-only").forEach(el => el.hidden = own);
+    $$("#vform .own-only").forEach(el => el.hidden = !own);
+    $("#v-start").textContent = state.odo.toFixed(1);
+    $("#v-end").min = state.odo;
+    if(!$("#v-end").value || +$("#v-end").value <= state.odo) $("#v-end").value = (state.odo+24.5).toFixed(1);
+    if(!$("#v-km").value) $("#v-km").value = (state.lastKm[$("#v-client").value] || 10).toFixed(1);
     $("#triplist").innerHTML = state.trips.slice().reverse().map(t=>
       `<div class="erow"><span class="cl">${t.who}</span><span class="wt">${carName(t.car)} · ${t.where}</span>
         <span class="hh">${t.km.toFixed(1)} km</span>${t.car==="own"?`<span class="pill nb">${rand(t.km*KM_RATE)}</span>`:""}</div>`).join("");
-    const own = state.trips.filter(t=>t.car==="own");
-    const km = own.reduce((t,x)=>t+x.km,0);
-    $("#claimline").innerHTML = `<span>Claim sheet · ${own.length} own-car trips · ${km.toFixed(1)} km at ${rand(KM_RATE)}/km</span><b>${rand(km*KM_RATE)}</b>`;
+    const ownTrips = state.trips.filter(t=>t.car==="own");
+    const km = ownTrips.reduce((t,x)=>t+x.km,0);
+    $("#claimline").innerHTML = `<span>Claim sheet · ${ownTrips.length} own-car trips · ${km.toFixed(1)} km at ${rand(KM_RATE)}/km</span><b>${rand(km*KM_RATE)}</b>`;
     const pr = state.drivePrompt;
     $("#v-prompt").innerHTML = pr ? `
       <div class="qreason amber"><span>Log the driving time too?</span>
         <select id="v-hours"><option>0.25</option><option selected>0.5</option><option>0.75</option><option>1.0</option></select>
         <button data-drive="yes">Log it</button><button data-drive="no" style="background:transparent;color:var(--ink2);border:1px solid var(--outline)">No thanks</button></div>` : "";
   }
-  $("#v-car").addEventListener("change", ()=>{ $("#v-end").value=""; renderTrips(); });
+  $("#v-car").addEventListener("change", ()=>{ $("#v-end").value=""; $("#v-km").value=""; renderTrips(); });
+  $("#v-client").addEventListener("change", ()=>{ $("#v-km").value=""; renderTrips(); });
   $("#vform").addEventListener("submit", e=>{
     e.preventDefault();
-    const car = $("#v-car").value, end = +$("#v-end").value, start = state.odo[car];
-    if(!(end > start)) { $("#v-end").focus(); return; }
+    const car = $("#v-car").value, end = +$("#v-end").value;
+    if(car==="ev" && !(end > state.odo)) { $("#v-end").focus(); return; }
+    if(car==="own" && !(+$("#v-km").value > 0)) { $("#v-km").focus(); return; }
     const sel = $("#v-client"), client = sel.value, where = client || sel.options[sel.selectedIndex].text.replace(/ \(no client\)$/,"");
-    const km = Math.round((end-start)*10)/10;
+    const km = car==="ev" ? Math.round((end-state.odo)*10)/10 : Math.round(+$("#v-km").value*10)/10;
     const who = personas[state.role].name;
     state.trips.push({who, car, km, where});
-    state.odo[car] = end;
+    if(car==="ev") state.odo = end; else if(client) state.lastKm[client] = km;
     state.drivePrompt = client ? {client} : null;
-    $("#v-end").value = "";
+    $("#v-end").value = ""; $("#v-km").value = "";
     pushAudit("vehicle","VEHICLE.TRIP_LOGGED",`${who} logged ${km.toFixed(1)} km · ${carName(car)} · ${where}`);
     renderTrips();
   });
